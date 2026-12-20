@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "unstablecore",
+  "version": "${version}",
+  "name": "UnstableCore",
+  "description": "Hardcore Unstable SMP mod: enforces hardcore mode, permanently bans players on death, and plays the global Wither spawn sound.",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.unstablecore.UnstableCore"
+    ]
+  },
+  "mixins": [
+    "unstablecore.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
