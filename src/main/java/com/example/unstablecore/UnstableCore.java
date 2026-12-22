@@ -4,7 +4,6 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -50,10 +49,7 @@ public final class UnstableCore implements ModInitializer {
         config = UnstableConfig.load(LOGGER);
         enforceHardcore = config.enforceHardcore;
 
-        kickMessage = Component.literal(config.kickTitle)
-                .withStyle(ChatFormatting.RED, ChatFormatting.BOLD)
-                .append(Component.literal("\n"))
-                .append(Component.literal(config.kickSubtitle).withStyle(ChatFormatting.GRAY));
+        kickMessage = Component.translatable("multiplayer.disconnect.banned");
 
         deathSound = resolveSound(config.deathSoundId);
         deathSoundSource = resolveSoundSource(config.deathSoundSource);
@@ -100,7 +96,7 @@ public final class UnstableCore implements ModInitializer {
                 new Date(),
                 config.banSource,
                 null,
-                config.banReason
+                null
         );
         server.getPlayerList().getBans().add(entry);
 

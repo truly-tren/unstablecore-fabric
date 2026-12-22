@@ -20,7 +20,7 @@ public final class UnstableConfig {
     public boolean enforceHardcore = true;
     public boolean banOps = true;
     public int kickDelayTicks = 1;
-    public String banReason = "You died on the Unstable SMP.";
+    public String banReason = null;
     public String banSource = "UnstableCore";
     public String kickTitle = "YOU DIED";
     public String kickSubtitle = "Your story on this server has ended.";
